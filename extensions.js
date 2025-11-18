@@ -1,8 +1,22 @@
-// extensions.js
-// Your extensions.js code here
+function escapeMarkdown(text) {
+  return text
+    .replace(/\\/g, '\\\\')
+    .replace(/`/g, '\\`')
+    .replace(/\*/g, '\\*')
+    .replace(/_/g, '\\_')
+    .replace(/{/g, '\\{')
+    .replace(/}/g, '\\}')
+    .replace(/\[/g, '\\[')
+    .replace(/]/g, '\\]')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)')
+    .replace(/#/g, '\\#')
+    .replace(/\+/g, '\\+')
+    .replace(/-/g, '\\-')
+    .replace(/!/g, '\\!');
+}
 
-const extendFunctionality = () => {
-    console.log('Extending functionality');
-};
-
-module.exports = extendFunctionality;
+function sanitizeFilename(name) {
+  return name.replace(/[<>:"/\\|?*\x00-\x1F]/g, '_').replace(/^\.+$/, '_');
+}
+module.exports = { escapeMarkdown, sanitizeFilename };
